@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Bash, Agent, WebSearch, WebFetch
 Take a codebase. Hand it to the team. Get back an assessment you can defend.
 
 <HARD-GATE>
-This is a read-only skill. The team produces a verdict; it never edits the codebase. If a seat suggests a code change, route it through `/elegance` instead.
+This is a read-only skill. The team produces a verdict; it never edits the codebase. If a seat suggests a code change, route it through `/craft:compose` instead.
 </HARD-GATE>
 
 ## Routing
@@ -222,7 +222,7 @@ A seat declares its preferred consultants in its agent file. The skill calls the
 ## When to use `/team` vs other skills
 
 - **`/team`**: you want a defensible assessment of a codebase with adversarial review.
-- **`/extract`**: quick single-pass assessment when you don't need the council.
-- **`/elegance`**: code refinement or generic council debate.
+- **`/craft:discuss`**: quick single-pass assessment or a lighter debate when you don't need the council.
+- **`/craft:distill`**: code refinement.
 - **`/doubt`**: challenge a single decision, not assess a whole codebase.
 - **`/consensus`**: second opinions only, no synthesis.

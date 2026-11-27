@@ -59,7 +59,7 @@ class TeamPackageTests(unittest.TestCase):
         )
         for manifest in manifests:
             self.assertEqual(manifest["name"], "team")
-            self.assertEqual(manifest["version"], "0.1.8")
+            self.assertEqual(manifest["version"], "0.1.9")
             self.assertEqual(manifest["skills"], "./skills/")
             self.assertEqual(manifest["author"]["name"], "Luke Steuber")
             for field in shared_fields:
@@ -69,7 +69,7 @@ class TeamPackageTests(unittest.TestCase):
         self.assertEqual(marketplace["name"], manifests[0]["name"])
         self.assertEqual(marketplace["version"], manifests[0]["version"])
         self.assertEqual(cursor_marketplace["name"], "lukeslp-team")
-        self.assertEqual(cursor_marketplace["metadata"]["version"], "0.1.8")
+        self.assertEqual(cursor_marketplace["metadata"]["version"], "0.1.9")
         self.assertEqual(cursor_marketplace["plugins"][0]["name"], "team")
         self.assertEqual(cursor_marketplace["plugins"][0]["source"], ".")
 
