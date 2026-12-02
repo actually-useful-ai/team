@@ -2,8 +2,6 @@
 
 Council-style codebase-assessment plugin for Claude Code, Codex, and Cursor.
 
-[![Installation guide](https://img.shields.io/badge/Install-Get_started-2563eb?style=flat-square)](#install) [![MIT code license](https://img.shields.io/badge/Code-MIT-181717?style=flat-square)](LICENSE) [![Actually Useful AI collection](https://img.shields.io/badge/Actually_Useful_AI-Collection-181717?style=flat-square)](https://github.com/actually-useful-ai)
-
 Point it at a codebase. An 11-seat team across three subcommittees (research, technical, skeptics) plus a standalone legal red-flag check decides what it is, where it fits, what breaks it, what kills it, and how to know whether the assessment is any good.
 
 The package contains 6 skills and 11 agent definitions. The manifests for all three supported runtimes point at the same `skills/` directory, so the skill inventory has one source of truth.
@@ -61,7 +59,7 @@ A short verdict from the executive chair, structured as:
 **Research (facts, not opinions)**
 - `recon`: maps the codebase. Languages, dependencies, public surfaces, internal patterns.
 - `scout`: external prior art. Comparable projects, technical approaches, and
-  verifiable current sources; optional Craft Ask leads when explicitly authorized.
+  verifiable current sources; optional outside-model leads when explicitly authorized.
 
 **Technical**
 - `architect`: fit with the existing codebase patterns. Chairs the committee.
@@ -82,11 +80,10 @@ A short verdict from the executive chair, structured as:
 
 ## Consultants
 
-Several seats can use native read-only agents for diverse priors. When Luke
+Several seats can use native read-only agents for diverse priors. When the user
 explicitly authorizes outside-model consultation or fan-out, Team can also use
-Craft's optional `craft-ask` entry point. Craft owns provider/model routing and
-provenance; Team retains its native fallback and works without Craft or external
-credentials.
+installed provider CLIs. Each consultation records the reported provider and
+model; Team retains its native fallback and works without external credentials.
 
 The full fan-out lives at `skills/consensus/` and is invoked by the cynic seat as the panel of last resort.
 
@@ -99,10 +96,24 @@ The design is sympathetic to the parallel-critics + single-synthesis pattern tha
 ## Native CLI consensus
 
 Consensus selects Claude Code, Grok, Z.ai through an isolated Claude Code
-configuration, Muse Code, and Ollama Cloud through its native CLI. When Craft is installed, `craft-ask --list` owns route
-discovery. A missing CLI or login remains unavailable; no API or gateway
-substitution is made. Requested model names remain distinct from CLI-reported
+configuration, Muse Code, and Ollama Cloud through its native CLI. Check each
+installed CLI's documented options before a call. A missing CLI or login remains
+unavailable; no API or gateway substitution is made. Requested model names remain distinct from CLI-reported
 identity, and aliases of one provider do not count as independent voices.
+
+## Development and limits
+
+The plugin has no build step. Run the package tests and banner syntax check with:
+
+```sh
+python3 -B -m unittest discover -s tests -v
+bash -n scripts/banner.sh
+```
+
+Team produces read-only assessments; applying recommendations is a separate task.
+The package tests check manifests and protocol guidance. They do not test runtime
+installation, provider authentication, or live model calls. The banner uses
+`pyfiglet`, `toilet`, or `figlet` when available and falls back to plain text.
 
 ## License
 
@@ -110,7 +121,6 @@ identity, and aliases of one provider do not count as independent voices.
 
 ## Related
 
-- [Craft](https://github.com/actually-useful-ai/craft)
 - [Humanize](https://github.com/actually-useful-ai/humanize)
 - [Intentional UX](https://github.com/actually-useful-ai/intentional-ux)
 - [Accessibility Devkit](https://github.com/actually-useful-ai/accessibility-devkit)

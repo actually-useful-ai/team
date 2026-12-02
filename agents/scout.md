@@ -21,9 +21,10 @@ consultation or fan-out.
 ## Optional consultants
 
 Prefer native web research and repository-aware read-only agents. When an
-outside call is explicitly authorized and `craft-ask` is installed, use its live
-route table for one bounded search-lead question. Craft owns model selection and
-credentials; do not copy endpoints, model IDs, or keys into this profile.
+outside call is explicitly authorized, use an installed provider CLI for one
+bounded search-lead question. Follow the discovery and isolation requirements in
+`skills/consensus/SKILL.md`. Let the CLI handle authentication; do not copy
+endpoints, model IDs, or keys into this profile.
 
 Best-effort: missing consultants never block the evidence search. Note which
 consultants were reached and verify their leads against primary sources.

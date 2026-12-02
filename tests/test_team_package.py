@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package and Craft Ask integration regressions for Team."""
+"""Package and outside-model consultation regressions for Team."""
 
 from __future__ import annotations
 
@@ -92,17 +92,17 @@ class TeamPackageTests(unittest.TestCase):
             self.assertIn(f"{len(agent_names)} agent", content)
             self.assertIn(f"{len(agent_names)}-seat", content)
 
-    def test_consensus_discovers_craft_without_private_dependency(self) -> None:
+    def test_consensus_uses_documented_native_cli_interfaces(self) -> None:
         consensus = (ROOT / "skills/consensus/SKILL.md").read_text()
-        for expected in ("craft-ask --list", "craft-ask --status", "native read-only agents"):
-            self.assertIn(expected, consensus)
-        for stale in (
-            "~/.claude/bin/ask.sh",
-            "ask.sh --health",
-            "deepseek/deepseek-v4-pro",
-            "grok-4.3",
-            "gpt-5.4",
+        for expected in (
+            "installed CLI's documented options",
+            "documented noninteractive mode",
+            "native read-only agents",
+            "tools disabled, a scratch working directory, stdin prompts, and a timeout",
+            "prompt text is not shell-interpolated",
         ):
+            self.assertIn(expected, consensus)
+        for stale in ("deepseek/deepseek-v4-pro", "grok-4.3", "gpt-5.4"):
             self.assertNotIn(stale, consensus)
 
     def test_outside_calls_require_explicit_authorization(self) -> None:
@@ -110,7 +110,7 @@ class TeamPackageTests(unittest.TestCase):
         executive = (ROOT / "agents/executive.md").read_text()
         for content in (team, executive):
             self.assertIn("explicitly authorizes external", content)
-            self.assertIn("craft-ask --list", content)
+            self.assertIn("documented options without", content)
         self.assertIn("`/team` alone does not", team)
 
     def test_consensus_keeps_provenance_dissent_and_fallback(self) -> None:
@@ -129,10 +129,10 @@ class TeamPackageTests(unittest.TestCase):
                          "do not use", "gateway", "credentials/config separate", "never substitute local inference"):
             self.assertIn(expected, consensus)
 
-    def test_consensus_description_excludes_the_consensus_record(self) -> None:
+    def test_consensus_description_limits_scope_to_outside_opinions(self) -> None:
         frontmatter = (ROOT / "skills/consensus/SKILL.md").read_text().split("---", 2)[1]
-        self.assertIn("Consensus record", frontmatter)
-        self.assertIn("Do not use", frontmatter)
+        self.assertIn("the user explicitly asks", frontmatter)
+        self.assertIn("Do not use for personal-record retrieval or reporting", frontmatter)
 
     def test_every_skill_description_has_trigger_context(self) -> None:
         for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):

@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Run only Team's research phase: recon the codebase and gather external prior art without verdicts. Use when Luke wants a factual map, ecosystem context, or research inputs before deciding."
+description: "Run only Team's research phase: recon the codebase and gather external prior art without verdicts. Use when the user wants a factual map, ecosystem context, or research inputs before deciding."
 allowed-tools: Read, Grep, Glob, Bash, Agent, WebSearch, WebFetch
 ---
 
@@ -8,8 +8,8 @@ allowed-tools: Read, Grep, Glob, Bash, Agent, WebSearch, WebFetch
 
 Routes to the `team` skill with `--research` scope. Runs Phase 2 only:
 
-- `recon` — internal codebase map (languages, deps, public surfaces, patterns, deployment context)
-- `scout` — external prior art scan (comparable projects, technical approaches, transfer test)
+- `recon`: internal codebase map (languages, deps, public surfaces, patterns, deployment context)
+- `scout`: external prior art scan (comparable projects, technical approaches, transfer test)
 
 No committee debate. No executive synthesis. Output is the facts the rest of the team would have used.
 

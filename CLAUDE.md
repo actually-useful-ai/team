@@ -1,4 +1,4 @@
-# team v0.1.8
+# team v0.1.9
 
 Council-style codebase-assessment plugin for Claude Code, Codex, and Cursor. Its 6 skills route a codebase or question through 11 agent definitions and return a reviewed technical assessment.
 
@@ -63,12 +63,12 @@ scripts/banner.sh        ASCII banners
 4. Editor is post-verdict only.
 5. Dissenting opinions are always preserved.
 6. Consultants are best-effort. Skill works fine when external models are unreachable.
-7. Paid outside-model consultants require explicit external-consult or fan-out authorization. Craft Ask may provide them when installed, but Team retains a native fallback.
+7. Paid outside-model consultants require explicit external-consult or fan-out authorization. Installed provider CLIs may provide them, but Team retains a native fallback.
 8. Consensus uses native Claude Code, Grok, Ollama Cloud, Muse Code, or Claude Code configured
    separately for Z.ai. A missing or failed outside voice stays unavailable;
    no API, gateway, or alternate provider silently replaces it. Native read-only
-   agents can support the council when Craft is absent, but are not evidence of
-   an outside-model consultation. See [the consensus protocol](skills/consensus/SKILL.md)
+   agents can support the council when outside routes are unavailable, but are
+   not evidence of an outside-model consultation. See [the consensus protocol](skills/consensus/SKILL.md)
    for route discovery and provider/model provenance.
 
 ## Development
@@ -77,9 +77,10 @@ The plugin has no build step. After editing its Markdown or package metadata, ru
 
 ```sh
 python3 -B -m unittest discover -s tests -v
+bash -n scripts/banner.sh
 ```
 
-The package tests cover runtime manifests, skill inventory, and Craft Ask
-integration guidance. They do not call providers or establish live authentication.
+The package tests cover runtime manifests, skill inventory, and outside-model
+consultation guidance. They do not call providers or establish live authentication.
 The banner script uses `pyfiglet`, `toilet`, or `figlet` when available and falls
 back to plain text.

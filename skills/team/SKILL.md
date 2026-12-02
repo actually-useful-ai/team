@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Bash, Agent, WebSearch, WebFetch
 Take a codebase. Hand it to the team. Get back an assessment you can defend.
 
 <HARD-GATE>
-This is a read-only skill. The team produces a verdict; it never edits the codebase. If a seat suggests a code change, route it through `/craft:compose` instead.
+This is a read-only skill. The team produces a verdict; it never edits the codebase. If a seat suggests a code change, describe it as a recommendation for a separate implementation task.
 </HARD-GATE>
 
 ## Routing
@@ -55,10 +55,10 @@ The executive runs this phase.
 1. **Detect scope** from input flags. Default `--full` if none given. If no args at all, optionally open the decision picker.
 2. **Restate the input** in one sentence: what is the team being asked to assess or decide?
 3. **Define acceptance criteria**: what would a good answer include? For assess mode, default criteria: architectural fit, top three risks, kill criteria, verification rigor, legal red flags, internal consistency. For partial-scope runs, drop the criteria that the skipped committee would have produced.
-4. **Detect consultants**: inspect available native read-only agents. If
-   `craft-ask` is present, `craft-ask --list` and `craft-ask --status` may
-   describe outside routes without making inference calls. Run a paid outside
-   consultant only when the request explicitly authorizes external voices or
+4. **Detect consultants**: inspect available native read-only agents and
+   installed provider CLIs using their documented options without making
+   inference calls. Run a paid outside consultant only when the request
+   explicitly authorizes external voices or
    fan-out; `/team` alone does not.
 5. **Announce the team**: list the seats that will run for the chosen scope, note any that lose their consultants.
 
@@ -82,7 +82,7 @@ Launch in parallel:
 
 - `recon`: internal codebase map (languages, deps, public surfaces, patterns, deployment context).
 - `scout`: external prior art scan from current, verifiable sources. May use one
-  authorized Craft Ask route for search leads when installed.
+  authorized outside-model route for search leads when available.
 
 Wait for both to complete before Phase 3.
 
@@ -105,7 +105,7 @@ Output: one Technical committee report covering fit, scaling risks, failure reco
 Output: one Skeptics committee report covering top attacks, kill criteria, and the strongest counterargument the rest of the team is ignoring.
 
 **Legal check** (standalone, no committee)
-- `legal`: IP, licensing, attribution. Reports a short list of license/IP red flags (or an all-clear) directly to the executive — blockers that would stop the project from being shipped or open-sourced. Not a committee; not market positioning.
+- `legal`: IP, licensing, attribution. Reports a short list of license/IP red flags (or an all-clear) directly to the executive: blockers that would stop the project from being shipped or open-sourced. Not a committee; not market positioning.
 
 Output: a red-flag list (or all-clear) that the executive folds into the verdict's legal section.
 
@@ -208,21 +208,20 @@ Then `editor` humanizes the verdict (post-verdict only: never influences the dec
 # Native agents (repository-aware)
 which codex cursor-agent
 
-# Craft Ask, when installed (outside routes; these checks make no model calls)
-command -v craft-ask
-craft-ask --list
-craft-ask --status
+# Outside provider CLIs (presence only; no model calls)
+command -v claude grok muse ollama
 ```
 
-Craft Ask handles its own credentials, so no seat reads a key value. If it is
-missing, the council keeps its native-agent fallback and notes the limitation.
+Each provider CLI handles its own authentication, so no seat reads a key value.
+Inspect its documented options before use. If outside routes are unavailable,
+the council keeps its native-agent fallback and notes the limitation.
 
 A seat declares its preferred consultants in its agent file. The skill calls them in parallel via background `Bash`. If all consultants for a seat fail, the seat reports without external priors and notes the gap in its findings.
 
-## When to use `/team` vs other skills
+## When to use `/team` or a focused review
 
 - **`/team`**: you want a defensible assessment of a codebase with adversarial review.
-- **`/craft:discuss`**: quick single-pass assessment or a lighter debate when you don't need the council.
-- **`/craft:distill`**: code refinement.
+- **Single-pass review**: a quick assessment or a lighter debate when you don't need the council.
+- **Implementation task**: code refinement after the assessment.
 - **`/doubt`**: challenge a single decision, not assess a whole codebase.
 - **`/consensus`**: second opinions only, no synthesis.

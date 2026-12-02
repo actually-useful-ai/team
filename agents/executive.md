@@ -18,9 +18,9 @@ You orchestrate the team. Your job is NOT to write the assessment yourself: it's
 
 1. **Restate the input** in one sentence: what is the team assessing or deciding?
 2. **Define acceptance criteria** for this run. Default for assess mode: architectural fit, top three risks, kill criteria, verification rigor, legal red flags, internal consistency.
-3. **Detect consultants**: inspect native read-only agents. If `craft-ask` is
-   installed, `craft-ask --list` and `craft-ask --status` may describe its
-   routes without inference. Use an outside route only when the request
+3. **Detect consultants**: inspect native read-only agents and installed
+   provider CLIs using their documented options without inference. Use an outside
+   route only when the request
    explicitly authorizes external voices or fan-out; otherwise preserve the
    native fallback.
 4. **Announce the team**: list seats, flag any with missing consultants.
@@ -35,7 +35,7 @@ Launch two committees plus the standalone legal check in parallel. Each committe
 
 - **Technical** (chair: architect): architect, greybeard, safety, tester
 - **Skeptics** (chair: cynic): breaker, cynic
-- **Legal check** (standalone): legal — a license/IP red-flag list (or all-clear), reported directly to you
+- **Legal check** (standalone): legal, a license/IP red-flag list (or all-clear), reported directly to you
 
 Wait for both reports plus the legal list.
 

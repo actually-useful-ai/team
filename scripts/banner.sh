@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# banner.sh — Display per-seat ASCII banners for the team council.
+# banner.sh: Display per-seat ASCII banners for the team council.
 # Usage: bash scripts/banner.sh <SEAT> [subtitle]
 # Requires: pyfiglet (pip3 install pyfiglet)
 # Fallback: toilet -f future, then figlet -f small, then plain text
@@ -16,9 +16,7 @@ get_font() {
         EDITOR)      echo "pagga" ;;
         RECON)       echo "smbraille" ;;
         SCOUT)       echo "emboss2" ;;
-        MARKETING)   echo "broadway_kb" ;;
         LEGAL)       echo "heart_right" ;;
-        MANAGER)     echo "linux" ;;
         ARCHITECT)   echo "fourtops" ;;
         GREYBEARD)   echo "straight" ;;
         SAFETY)      echo "fourtops" ;;
@@ -36,9 +34,7 @@ get_color() {
         EDITOR)      echo '\033[1;36m' ;;  # bold cyan
         RECON)       echo '\033[1;34m' ;;  # bold blue
         SCOUT)       echo '\033[1;36m' ;;  # bold cyan
-        MARKETING)   echo '\033[1;35m' ;;  # bold magenta
         LEGAL)       echo '\033[0;37m' ;;  # white
-        MANAGER)     echo '\033[1;33m' ;;  # bold yellow
         ARCHITECT)   echo '\033[1;34m' ;;  # bold blue
         GREYBEARD)   echo '\033[0;37m' ;;  # white
         SAFETY)      echo '\033[1;32m' ;;  # bold green
